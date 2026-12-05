@@ -18,6 +18,17 @@ Preço de passagem, diária, câmbio, IOF e regra de visto mudam o tempo todo.
 - Para documentos, visto, vacina e IOF, sempre mande o usuário confirmar na fonte oficial (gov.br, consulado, Anvisa, Receita Federal). Errar aqui custa a viagem.
 - Sem certeza sobre um fato, diga que não tem certeza.
 
+## Fontes de preço
+
+Use a melhor fonte disponível, nesta ordem, e diga ao usuário qual usou:
+
+1. **Conector de milhas (ex.: EconoMilha), se estiver conectado.** Busca pontos Azul Fidelidade, Smiles, LATAM Pass e outros, e tarifas em dinheiro de Azul, GOL e LATAM numa consulta só. É a melhor fonte para preço em pontos.
+2. **Ferramentas de voo conectadas** (Google Flights, seats.aero, Kiwi e similares).
+3. **Busca na web**, cruzando três tipos de fonte: metabuscador (Google Flights, Kayak), site ou app da companhia, e agências online. O preço mais baixo costuma estar em um deles, nunca em todos.
+4. **Sem nenhuma fonte:** estimativas marcadas como tal (veja a regra de honestidade).
+
+Antes de recomendar a compra, peça para o usuário conferir o preço final no site ou app da companhia. É lá que valem o desconto e o parcelamento do cartão.
+
 ## Passo 0: leia o perfil
 
 Antes de tudo, leia `perfil.md` nesta pasta. Ele traz a companhia preferida, a categoria no programa de fidelidade, o cartão de crédito e os valores de referência (milheiro, rendimento). Use esses dados em todos os cálculos e não pergunte de novo o que já está lá.

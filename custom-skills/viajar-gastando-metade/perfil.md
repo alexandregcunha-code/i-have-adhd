@@ -44,6 +44,10 @@ Levantado em dezembro de 2026 por busca na web. Fontes secundárias (blogs de mi
 - **Custo para comprar pontos Azul:** ≈ R$ 15 por milheiro em promoção com o desconto do cartão; R$ 70 sem promoção.
 - **Rendimento do dinheiro parado (para comparar PIX com parcelado):** use o CDI atual líquido de imposto. Se não souber, pergunte ou busque o CDI do mês.
 
+## Ferramentas (opcional)
+
+- **EconoMilha** (economilha.com): busca pontos Azul Fidelidade e de outros programas, mais tarifas em dinheiro de Azul, GOL e LATAM. Conecta ao Claude. Planos vistos em dez/2026: Traveler R$ 29,90/mês (300 buscas, 3 alertas) e PRO R$ 89,90/mês (4.000 buscas, 10 alertas). ⚠️ Preços vistos só na página em inglês; confira no site antes de assinar. Ainda não conectado.
+
 ## Fontes
 
 - Regulamento oficial dos níveis: https://www.voeazul.com.br/br/pt/programa-fidelidade/regulamento/niveis
