@@ -1,6 +1,6 @@
 ---
 name: viajar-gastando-metade
-description: Planeja viagens com foco em economia, em português do Brasil. Cobre passagem, roteiro dentro do orçamento, hospedagem com custo final real, câmbio e cartão (IOF e spread), mala só de mão, documentos e seguro, e achados locais baratos. Use quando o usuário pedir ajuda para planejar, orçar ou baratear uma viagem, ou perguntar sobre passagem barata, hospedagem, câmbio, mala, visto ou roteiro.
+description: Planeja viagens com foco em economia, em português do Brasil. Cobre passagem (com datas vizinhas e companhia preferida), pontos versus dinheiro (valor do milheiro), PIX versus parcelado, roteiro dentro do orçamento, hospedagem com custo final real, câmbio e cartão (IOF e spread), mala só de mão, documentos e seguro, e achados locais baratos. Use quando o usuário pedir ajuda para planejar, orçar ou baratear uma viagem, ou perguntar sobre passagem barata, milhas, pontos Azul, hospedagem, câmbio, mala, visto ou roteiro.
 ---
 
 # Viajar gastando a metade
@@ -18,6 +18,13 @@ Preço de passagem, diária, câmbio, IOF e regra de visto mudam o tempo todo.
 - Para documentos, visto, vacina e IOF, sempre mande o usuário confirmar na fonte oficial (gov.br, consulado, Anvisa, Receita Federal). Errar aqui custa a viagem.
 - Sem certeza sobre um fato, diga que não tem certeza.
 
+## Passo 0: leia o perfil
+
+Antes de tudo, leia `perfil.md` nesta pasta. Ele traz a companhia preferida, a categoria no programa de fidelidade, o cartão de crédito e os valores de referência (milheiro, rendimento). Use esses dados em todos os cálculos e não pergunte de novo o que já está lá.
+
+- Itens marcados com ⚠️ no perfil não são confirmados. Quando um deles mudar a recomendação, diga isso e peça para o usuário confirmar no app ou site oficial.
+- Se o perfil não existir, siga sem ele e pergunte o básico no Passo 1.
+
 ## Passo 1: colete os dados uma vez só
 
 Antes de montar qualquer coisa, confira se você tem estes dados. Pergunte **só o que faltar**, tudo numa única mensagem curta:
@@ -28,13 +35,14 @@ Antes de montar qualquer coisa, confira se você tem estes dados. Pergunte **só
 4. Número de pessoas (adultos e crianças)
 5. Orçamento total ou por parte (passagem, hospedagem, dia a dia)
 6. Estilo: praia, trilha, cidade, gastronomia, etc.
-7. Se tem milhas, pontos de cartão ou cartão sem IOF/conta global
+7. Se tem milhas, pontos de cartão ou cartão sem IOF/conta global (pule se o perfil já diz)
+8. Saldo de pontos atual, se for considerar resgate
 
 Se o usuário só quer um tema (por exemplo, câmbio), pergunte só o que esse tema precisa.
 
 ## Passo 2: escolha os módulos
 
-Rode só os módulos que o pedido precisa. Para "planeja minha viagem inteira", rode todos nesta ordem: 6 → 1 → 3 → 2 → 4 → 5 → 7. Documentos vêm primeiro porque passaporte e visto podem levar meses e decidem se a viagem é possível.
+Rode só os módulos que o pedido precisa. Para "planeja minha viagem inteira", rode todos nesta ordem: 6 → 1 → 8 → 3 → 2 → 4 → 5 → 7. Documentos vêm primeiro porque passaporte e visto podem levar meses e decidem se a viagem é possível.
 
 ### Módulo 1: Radar da passagem barata
 
@@ -42,9 +50,43 @@ Rode só os módulos que o pedido precisa. Para "planeja minha viagem inteira", 
 - Voo direto versus com conexão: diferença de preço e de tempo.
 - Aeroportos alternativos na origem e no destino (por exemplo, Viracopos em vez de Guarulhos), contando o custo de chegar até eles.
 - Antecedência típica para comprar essa rota, e se vale antecipar ou esperar.
-- Milhas: se o usuário tem pontos, compare o resgate com o preço em dinheiro (valor do milheiro).
-- Táticas: alerta de preço no Google Flights, busca com datas flexíveis, ida e volta por companhias diferentes.
+- Táticas: alerta de preço no Google Flights, ida e volta por companhias diferentes.
 - Tarifa básica: diga o que ela não inclui (mala, marcação de assento) e some isso ao preço.
+
+**Datas vizinhas.** Para cada data que o usuário escolheu, compare também 1, 2 e 3 dias antes e depois, na ida e na volta. Mostre uma tabela: data, preço em dinheiro, preço em pontos, diferença para a data original. Diga quanto se economiza mudando cada dia e se a mudança custa algo (uma diária a mais de hotel, um dia a menos de férias). Some esse custo antes de recomendar a troca.
+
+**Companhia preferida primeiro.** Se o perfil indica uma companhia preferida, busque nela primeiro. Ao comparar com outra companhia, compare o **custo real**: some à tarifa da concorrente o que o usuário teria de graça na preferida (malas despachadas, assento marcado, assento com mais espaço) e desconte da preferida os descontos do cartão. Exemplo: com 3 malas grátis na Azul, uma tarifa LATAM R$ 300 mais barata pode sair mais cara se o usuário vai despachar 2 malas.
+
+**Benefícios que mudam a conta.** Verifique sempre se o perfil dá direito a passagem cortesia para acompanhante, resgate especial ou upgrade com desconto. Se der, mostre o cenário usando o benefício.
+
+### Módulo 8: Pontos ou dinheiro? Qual forma de pagar?
+
+Rode este módulo sempre que houver preço em pontos ou mais de uma forma de pagar.
+
+**Valor do milheiro no resgate.**
+
+```
+valor do milheiro = (preço em dinheiro − taxas pagas no resgate) ÷ (pontos necessários ÷ 1.000)
+```
+
+- Use o preço em dinheiro **já com o desconto do cartão**, se o usuário pagaria com ele. Senão o resgate parece melhor do que é.
+- Compare com o valor de referência do perfil. Acima da referência: resgatar compensa. Abaixo: pagar em dinheiro e guardar os pontos.
+- Lembre que pagar em dinheiro também gera pontos (pelo voo e pelo cartão). Some esses pontos, a valor de referência, como desconto na opção em dinheiro.
+- Se faltar pouco saldo, compare comprar os pontos que faltam (custo do milheiro no perfil) com pagar em dinheiro.
+
+**PIX/à vista ou parcelado sem juros.**
+
+Parcelar sem juros deixa o dinheiro rendendo até a última parcela. Compare em valor presente:
+
+```
+i = rendimento mensal líquido (CDI do perfil, após imposto)
+valor presente do parcelado = parcela × [1 − (1 + i)^(−n)] ÷ i
+```
+
+- Se o preço no PIX ou à vista for menor que o valor presente do parcelado, pague à vista. Se for maior, parcele.
+- Confira onde cada vantagem vale. O desconto e o parcelamento estendido do cartão podem valer só no site, app ou central da companhia. Se o PIX com desconto estiver numa agência, compare tudo junto: preço, parcelas, desconto do cartão e pontos.
+- Pagar com o cartão pode ativar seguro viagem e outros benefícios. Diga isso quando o PIX ganhar por pouco.
+- Mostre uma tabela final com as opções lado a lado (dinheiro à vista, dinheiro parcelado, pontos, pontos + dinheiro): custo efetivo em R$ e pontos gastos ou ganhos. Indique a vencedora.
 
 ### Módulo 2: Roteiro dentro do orçamento
 
@@ -78,13 +120,14 @@ Rode só os módulos que o pedido precisa. Para "planeja minha viagem inteira", 
 - Peças que combinam entre si para repetir looks.
 - O que não vale levar (compra barato lá, ou o hotel já oferece).
 - Regras de líquidos na cabine.
-- Se for impossível caber na mão, compare o preço da mala despachada comprada antes com o preço no aeroporto.
+- Se o perfil dá malas despachadas grátis, não force a mala só de mão: use a franquia e diga quantas malas cabem.
+- Se for impossível caber na mão e não houver franquia, compare o preço da mala despachada comprada antes com o preço no aeroporto.
 
 ### Módulo 6: Documentos e seguro
 
 - Liste os documentos: passaporte (validade mínima exigida), visto ou autorização eletrônica, vacinas (por exemplo, febre amarela), comprovantes de hospedagem, passagem de volta e dinheiro.
 - Para cada um, informe o prazo para providenciar e conte para trás a partir da data da viagem.
-- Diga se o destino exige seguro viagem e qual cobertura mínima faz sentido. Lembre de checar se o cartão de crédito já inclui seguro.
+- Diga se o destino exige seguro viagem e qual cobertura mínima faz sentido. Se o perfil traz um cartão com seguro (como Visa Infinite), diga que ele pode substituir o seguro avulso se a passagem for paga com esse cartão, e peça para conferir as coberturas e emitir o certificado antes de viajar.
 - Liste o que costuma dar problema na imigração desse destino.
 - Para viagens no Mercosul, lembre que RG em bom estado pode bastar; confirme a regra atual.
 - Termine com: "Confirme tudo no site oficial do consulado ou do governo do destino."

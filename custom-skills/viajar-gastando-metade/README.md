@@ -12,6 +12,9 @@ Skill baseada no guia "7 Prompts pra Viajar Gastando a Metade" (MyHUB.IA), reesc
 | Não fala de milhas | Compara resgate em milhas com preço em dinheiro |
 | Não fala de aeroportos alternativos nem tarifa básica | Inclui os dois e soma mala e assento ao preço |
 | Câmbio genérico | Avisa sobre conversão dinâmica (pagar em reais no exterior) e checa IOF atual |
+| Sem perfil pessoal | Lê `perfil.md` (Azul Diamante + Azul Itaú Visa Infinite) e soma os benefícios na conta |
+| Uma data só | Compara datas vizinhas (±1 a 3 dias) |
+| Sem conta de pagamento | Calcula valor do milheiro e PIX vs. parcelado em valor presente |
 | Sem resumo final | Tabela de custo total e lista de próximas ações por prazo |
 
 ## Como instalar
